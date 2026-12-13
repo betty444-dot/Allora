@@ -9,6 +9,7 @@ import { Button } from '@/components/ui/button';
 import { Checkbox } from '@/components/ui/checkbox';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
+import { VoiceField, fieldAria } from '@/components/VoiceField';
 import { ChoiceRadios } from '@/components/form';
 import { SampleBadge } from '@/components/PrototypeNotice';
 import { useToast } from '@/components/Toast';
@@ -84,10 +85,9 @@ export default function AdminQueue() {
                   ]}
                 />
               </fieldset>
-              <div className="space-y-1.5">
-                <Label htmlFor={`reason-${a.id}`}>{t('admin.rejectReason')}</Label>
-                <Textarea id={`reason-${a.id}`} rows={2} className="min-h-20" />
-              </div>
+              <VoiceField id={`reason-${a.id}`} label={t('admin.rejectReason')} help={t('admin.rejectReasonHelp')}>
+                <Textarea {...fieldAria(`reason-${a.id}`, t('admin.rejectReasonHelp'))} rows={2} className="min-h-20" />
+              </VoiceField>
             </CardContent>
             <CardFooter>
               <Button onClick={later}>{t('admin.approve')}</Button>

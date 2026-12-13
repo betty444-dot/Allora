@@ -19,6 +19,11 @@ export function parseBody<S extends ZodTypeAny>(schema: S, body: unknown): z.inf
 
 // eslint-disable-next-line @typescript-eslint/no-unused-vars
 export function errorHandler(err: unknown, _req: Request, res: Response, _next: NextFunction) {
+  // A streamed response (assistant SSE, TTS audio) that fails midway can only be ended.
+  if (res.headersSent) {
+    console.error('[error] after response started:', err instanceof Error ? err.name : 'unknown error');
+    return res.end();
+  }
   if (err instanceof ZodError) {
     return res.status(400).json({
       error: 'VALIDATION_FAILED',
@@ -28,6 +33,9 @@ export function errorHandler(err: unknown, _req: Request, res: Response, _next: 
   if (err instanceof HttpError) return res.status(err.status).json({ error: err.code });
   if (err && typeof err === 'object' && 'type' in err && (err as { type: string }).type === 'entity.parse.failed') {
     return res.status(400).json({ error: 'INVALID_JSON' });
+  }
+  if (err && typeof err === 'object' && 'type' in err && (err as { type: string }).type === 'entity.too.large') {
+    return res.status(413).json({ error: 'PAYLOAD_TOO_LARGE' });
   }
   // Log the error name and message only; never request bodies.
   console.error('[error]', err instanceof Error ? `${err.name}: ${err.message}` : 'unknown error');

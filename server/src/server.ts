@@ -15,6 +15,8 @@ import { referralsRouter } from './modules/referrals/routes';
 import { reportsRouter } from './modules/reports/routes';
 import { providersRouter } from './modules/providers/routes';
 import { partnerRouter } from './modules/partner/routes';
+import { assistantRouter } from './modules/assistant/routes';
+import { voiceRouter } from './modules/voice/routes';
 import { legalEntries } from './lib/knowledge';
 
 const app = express();
@@ -38,7 +40,10 @@ app.use(
 app.use(requestLogger);
 
 const api = express.Router();
-api.use(express.json({ limit: '200kb' }));
+// Speech-to-text carries up to 60 s of audio as base64 JSON; every other route stays small.
+const smallJson = express.json({ limit: '200kb' });
+const sttJson = express.json({ limit: '1500kb' });
+api.use((req, res, next) => (req.path === '/voice/stt' ? sttJson : smallJson)(req, res, next));
 api.use(cookieParser());
 api.use(readSession);
 // Same-origin JSON only: reject cross-site form posts (CSRF hardening with SameSite=Strict).
@@ -68,6 +73,8 @@ api.use(referralsRouter);
 api.use(reportsRouter);
 api.use(providersRouter);
 api.use(partnerRouter);
+api.use(assistantRouter);
+api.use(voiceRouter);
 api.use((_req, res) => res.status(404).json({ error: 'NOT_FOUND' }));
 api.use(errorHandler);
 

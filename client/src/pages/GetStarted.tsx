@@ -112,8 +112,8 @@ function SignInForm() {
       <VoiceField id="s-alias" label={t('auth.alias')} help={t('auth.aliasHelp')} required error={errorText(t, e.alias)}>
         <Input {...fieldAria('s-alias', t('auth.aliasHelp'), e.alias?.message)} autoComplete="off" autoCapitalize="off" {...form.register('alias')} />
       </VoiceField>
-      <VoiceField id="s-pass" kind="choice" label={t('auth.passcode')} required error={errorText(t, e.passcode)}>
-        <Input type="password" {...fieldAria('s-pass', undefined, e.passcode?.message)} autoComplete="current-password" {...form.register('passcode')} />
+      <VoiceField id="s-pass" kind="choice" label={t('auth.passcode')} help={t('auth.signInPasscodeHelp')} required error={errorText(t, e.passcode)}>
+        <Input type="password" {...fieldAria('s-pass', t('auth.signInPasscodeHelp'), e.passcode?.message)} autoComplete="current-password" {...form.register('passcode')} />
       </VoiceField>
       {serverError && (
         <p role="alert" className="rounded-2xl bg-danger-soft px-4 py-3 font-medium text-danger">

@@ -108,7 +108,8 @@
     "signIn": "Sign in",
     "aliasTaken": "This alias is already in use. Please choose another.",
     "invalid": "The alias or passcode is not correct.",
-    "privacyNote": "We do not ask for your phone number or email. Your details are stored encrypted."
+    "privacyNote": "We do not ask for your phone number or email. Your details are stored encrypted.",
+    "signInPasscodeHelp": "The passcode you chose when you created your Safe Account."
   },
   "staffLogin": {
     "partnerTitle": "Partner sign in",
@@ -368,7 +369,19 @@
     "mic": "Speak into “{{field}}”",
     "readBack": "Read “{{field}}” aloud",
     "readLabel": "Read the label and help for “{{field}}”",
-    "ask": "Ask the Help Assistant about “{{field}}”"
+    "ask": "Ask the Help Assistant about “{{field}}”",
+    "stop": "Stop recording ({{seconds}} s)",
+    "recording": "Recording. Press the microphone again to stop.",
+    "transcribing": "Turning your speech into text…",
+    "err": {
+      "MIC_UNSUPPORTED": "Voice input is not available in this browser or connection. You can keep typing.",
+      "MIC_DENIED": "Microphone access was not allowed. You can keep typing.",
+      "STT_UNAVAILABLE": "Voice input is not set up right now. You can keep typing.",
+      "STT_FAILED": "We could not turn that into text. Please try again or type.",
+      "NOTHING_HEARD": "We did not hear anything. Please try again.",
+      "TTS_FAILED": "Read-aloud is not available right now.",
+      "NOTHING_TO_READ": "There is no text to read yet."
+    }
   },
   "assistant": {
     "open": "Help Assistant",
@@ -380,12 +393,41 @@
     "readAloud": "Read this reply aloud",
     "historyNote": "Chat history stays in this browser only.",
     "askingAbout": "Asking about: {{field}}",
-    "mockReply": "This is a preview of the Help Assistant. Live answers arrive in a later phase of this prototype.",
     "chipHowWorks": "How does this platform work?",
     "chipShared": "What is shared with organizations?",
     "chipWithhold": "What does Withhold mean?",
     "chipWhereHelp": "Where can I get help near me?",
-    "chipQuickExit": "What does Quick Exit do?"
+    "chipQuickExit": "What does Quick Exit do?",
+    "askField": "What does “{{field}}” mean, and do I have to fill it in?",
+    "thinking": "The assistant is writing a reply…",
+    "stop": "Stop the reply",
+    "stopReading": "Stop reading",
+    "clearField": "Stop asking about this field",
+    "err": {
+      "AI_UNAVAILABLE": "The Help Assistant is not available right now. Every other part of SafeBridge still works.",
+      "AI_FAILED": "Sorry, the assistant could not answer just now. Please try again.",
+      "RATE_LIMITED": "Too many questions in a short time. Please wait a minute and try again."
+    },
+    "chipPartner": "How can my organization join?",
+    "chipAlias": "Why don't you ask for my real name?",
+    "chipPasscode": "What if I forget my passcode?",
+    "chipCaseIssue": "What is a Case Issue?",
+    "chipWhyProfile": "Why do you ask for these details?",
+    "chipOngoing": "What happens if I say it is still happening?",
+    "chipWhichService": "Which service is right for me?",
+    "chipWithdraw": "How do I withdraw a referral?",
+    "chipDelete": "What happens if I delete my account?",
+    "chipBriefVersions": "What is the difference between the AI-Enhanced Brief and the Structured Original?",
+    "chipDraft": "What happens if I don't request legal support?",
+    "chipLegalInfo": "What does the law say about violence against women?",
+    "chipConnect": "What happens when I press Connect?",
+    "chipManual": "What is a manual referral?",
+    "chipStatus": "What does this status mean?",
+    "chipPartnerDocs": "Which document do I need to upload?",
+    "chipVerify": "How does verification work?",
+    "chipPartnerStatus": "What do the referral statuses mean?",
+    "chipPartnerMessage": "How should I write a message to the survivor?",
+    "chipManualDesk": "How does the Manual Referral Desk work?"
   },
   "services": {
     "title": "Service Hub",
@@ -445,7 +487,8 @@
     "deleteAccountConfirm": "Delete everything",
     "privacyTitle": "What is stored and who can see it",
     "privacyBody": "Your profile and Case Issues are stored encrypted. Only you can see them. Organizations only see what you consent to send them. Platform admins cannot read your Case Issues.",
-    "continueReport": "Continue"
+    "continueReport": "Continue",
+    "deleteAccountConfirmHelp": "Type the word DELETE in capital letters."
   },
   "reportStatus": {
     "DRAFT": "Draft",
@@ -680,7 +723,8 @@
     "printPackage": "Open printable package",
     "markDelivered": "Mark delivered manually",
     "deliveryChannel": "Confirmed channel",
-    "noPending": "No pending items."
+    "noPending": "No pending items.",
+    "rejectReasonHelp": "Shown to the applicant. Keep it short and neutral."
   },
   "errors": {
     "required": "This field is required.",

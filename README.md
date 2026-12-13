@@ -19,7 +19,9 @@ The design is specified in [docs/SDS.md](docs/SDS.md).
 
 ### AI (optional)
 
-Set `LLM_API_KEY` (Anthropic API key) and optionally `LLM_MODEL` (default `claude-opus-5-5`) in `.env` to enable the AI-Enhanced Brief.
+AI features (Help Assistant and AI-Enhanced Brief) need one LLM key in `.env`: either `LLM_API_KEY` (Anthropic; optional `LLM_MODEL`, default `claude-opus-5-5`) or `GEMINI_API_KEY` (Google Gemini; optional `GEMINI_MODEL`, default `gemini-3.5-flash-lite`). `LLM_PROVIDER=anthropic|gemini` forces one when both are set. Without a key, the assistant says it is unavailable and briefs fall back to the Structured Original.
+
+Voice: voice input uses Google Cloud Speech-to-Text. Put a service-account JSON key at `./secrets/google-credentials.json` (mounted read-only; `GOOGLE_APPLICATION_CREDENTIALS=/run/secrets/google-credentials.json`). Read-aloud uses Edge TTS (Mekdes and Ameha for Amharic, `TTS_EN_VOICE` for English) and needs no key. The microphone requires HTTPS in production.
 Without a key, the brief step clearly says AI is unavailable and offers the Structured Original; everything else works.
 The LLM never receives withheld or unticked fields, legal names or contact details, and only `IN_FORCE` knowledge-base entries can be cited.
 

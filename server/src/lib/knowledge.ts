@@ -108,3 +108,15 @@ export function retrieveLegal(terms: string[], limit = 5, entries = legalEntries
     .slice(0, limit)
     .map((x) => x.e);
 }
+
+const SYSTEM_GUIDE_PATH = path.resolve(__dirname, '../../knowledge/system-guide.md');
+let guideCache: string | undefined;
+
+/** The Help Assistant's system guide (SDS §7.8), read once. Empty string when missing. */
+export function systemGuide(): string {
+  if (guideCache === undefined) {
+    guideCache = fs.existsSync(SYSTEM_GUIDE_PATH) ? fs.readFileSync(SYSTEM_GUIDE_PATH, 'utf8').trim() : '';
+    if (!guideCache) console.warn('[knowledge] system guide missing');
+  }
+  return guideCache;
+}

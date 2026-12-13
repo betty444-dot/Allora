@@ -18,6 +18,7 @@ import { IssueSummary, ProfileSummary } from '@/components/Summaries';
 import { FullPageLoader } from '@/components/Guards';
 import { WithdrawButton } from '@/components/WithdrawDialog';
 import { useToast } from '@/components/Toast';
+import { VoiceField, fieldAria } from '@/components/VoiceField';
 import {
   useCreateIssue, useDeleteAccount, useDeleteIssue, useIssues, useLogout, useMe, useProfile, useReferrals,
   useSaveAnonymity, useSaveProfile, useUpdateIssue,
@@ -263,10 +264,9 @@ function DeleteAccount() {
             <DialogTitle>{t('dashboard.deleteAccountTitle')}</DialogTitle>
             <DialogDescription>{t('dashboard.deleteAccountBody')}</DialogDescription>
           </DialogHeader>
-          <div className="space-y-2">
-            <Label htmlFor="confirm-delete">{t('dashboard.deleteAccountConfirmLabel')}</Label>
-            <Input id="confirm-delete" value={confirmText} onChange={(e) => setConfirmText(e.target.value)} autoComplete="off" />
-          </div>
+          <VoiceField id="confirm-delete" label={t('dashboard.deleteAccountConfirmLabel')} help={t('dashboard.deleteAccountConfirmHelp')} required>
+            <Input {...fieldAria('confirm-delete', t('dashboard.deleteAccountConfirmHelp'))} value={confirmText} onChange={(e) => setConfirmText(e.target.value)} autoComplete="off" />
+          </VoiceField>
           <DialogFooter>
             <Button variant="outline" onClick={() => setOpen(false)}>
               {t('common.cancel')}
@@ -563,7 +563,7 @@ export default function Dashboard() {
               <DeleteAccount />
             </TabsContent>
             <div className="mt-6 lg:hidden">
-              <div className="flex gap-3 rounded-full rounded-bl-3xl border-[1.5px] border-white/70 bg-panel-light/80 px-6 py-5 sm:rounded-[2.5rem]">
+              <div className="flex gap-3 rounded-3xl border-[1.5px] border-white/70 bg-panel-light/80 p-5">
                 <Info className="mt-0.5 size-5 shrink-0 text-primary" aria-hidden />
                 <div>
                   <h2 className="mb-1 font-medium leading-snug">{t('dashboard.privacyTitle')}</h2>

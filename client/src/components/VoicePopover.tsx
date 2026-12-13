@@ -5,19 +5,13 @@ import { Button } from '@/components/ui/button';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import { Label } from '@/components/ui/label';
+import { DEFAULT_AMHARIC_VOICE } from '@shared/voice';
+import { VOICE_KEY, preferredAmharicVoice } from '@/lib/voice';
 
-export const VOICE_KEY = 'sb_voice_am';
-
-/** Voice popover (SDS §7.9): Amharic voice choice. UI only in Phase 1. */
+/** Voice popover (SDS §7.9): Amharic read-aloud voice choice (default Mekdes), kept in this browser. */
 export function VoicePopover() {
   const { t } = useTranslation();
-  const [voice, setVoice] = useState<string>(() => {
-    try {
-      return localStorage.getItem(VOICE_KEY) ?? 'am-ET-MekdesNeural';
-    } catch {
-      return 'am-ET-MekdesNeural';
-    }
-  });
+  const [voice, setVoice] = useState<string>(() => preferredAmharicVoice() ?? DEFAULT_AMHARIC_VOICE);
   const choose = (v: string) => {
     setVoice(v);
     try {

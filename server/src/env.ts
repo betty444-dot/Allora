@@ -10,6 +10,10 @@ const schema = z.object({
     .refine((v) => Buffer.from(v, 'base64').length === 32, 'FIELD_ENCRYPTION_KEY must be 32 bytes, base64-encoded'),
   LLM_API_KEY: z.string().optional(),
   LLM_MODEL: z.string().optional(),
+  /** Optional: force the LLM provider. Default: Anthropic when LLM_API_KEY is set, else Gemini when GEMINI_API_KEY is set. */
+  LLM_PROVIDER: z.preprocess((v) => (v === '' ? undefined : v), z.enum(['anthropic', 'gemini']).optional()),
+  GEMINI_API_KEY: z.string().optional(),
+  GEMINI_MODEL: z.string().optional(),
   GOOGLE_APPLICATION_CREDENTIALS: z.string().optional(),
   TTS_EN_VOICE: z.string().optional(),
   QUICK_EXIT_URL: z.string().url().default('https://www.google.com'),
